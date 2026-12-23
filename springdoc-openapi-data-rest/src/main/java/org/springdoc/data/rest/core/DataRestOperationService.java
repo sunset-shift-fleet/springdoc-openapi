@@ -202,8 +202,7 @@ public class DataRestOperationService {
 		for (ParameterMetadata parameterMetadatum : parameterMetadata) {
 			String pName = parameterMetadatum.getName();
 			ResourceDescription description = parameterMetadatum.getDescription();
-			if (description instanceof TypedResourceDescription) {
-				TypedResourceDescription typedResourceDescription = (TypedResourceDescription) description;
+			if (description instanceof TypedResourceDescription typedResourceDescription) {
 				Field fieldType = FieldUtils.getField(TypedResourceDescription.class, "type", true);
 				Class<?> type;
 				try {

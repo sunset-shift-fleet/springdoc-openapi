@@ -488,7 +488,7 @@ public abstract class AbstractOpenApiResource extends SpecFilter {
 								Optional<Method> methodOptional = Arrays.stream(declaredMethods)
 										.filter(method -> routerOperation.getBeanMethod().equals(method.getName()) && method.getParameters().length == 0)
 										.findAny();
-								if (!methodOptional.isPresent())
+								if (methodOptional.isEmpty())
 									methodOptional = Arrays.stream(declaredMethods)
 											.filter(method1 -> routerOperation.getBeanMethod().equals(method1.getName()))
 											.findAny();

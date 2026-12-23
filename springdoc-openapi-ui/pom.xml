@@ -18,6 +18,11 @@
 			<artifactId>jakarta.servlet-api</artifactId>
 			<scope>provided</scope>
 		</dependency>
+		<dependency>
+			<groupId>org.glassfish.jaxb</groupId>
+			<artifactId>jaxb-runtime</artifactId>
+			<scope>runtime</scope>
+		</dependency>
 		<!-- swagger-ui dependencies -->
 		<dependency>
 			<groupId>org.webjars</groupId>

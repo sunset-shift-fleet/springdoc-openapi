@@ -222,8 +222,7 @@ public class SpringRepositoryRestResourceProvider implements RepositoryRestResou
 
 			if (resourceMetadata.isExported()) {
 				for (HandlerMapping handlerMapping : handlerMappingList) {
-					if (handlerMapping instanceof RepositoryRestHandlerMapping) {
-						RepositoryRestHandlerMapping repositoryRestHandlerMapping = (RepositoryRestHandlerMapping) handlerMapping;
+					if (handlerMapping instanceof RepositoryRestHandlerMapping repositoryRestHandlerMapping) {
 						Map<RequestMappingInfo, HandlerMethod> handlerMethodMap = repositoryRestHandlerMapping.getHandlerMethods();
 						// Entity controllers lookup first
 						Map<RequestMappingInfo, HandlerMethod> handlerMethodMapFiltered = handlerMethodMap.entrySet().stream()
@@ -252,8 +251,7 @@ public class SpringRepositoryRestResourceProvider implements RepositoryRestResou
 							}
 						});
 					}
-					else if (handlerMapping instanceof BasePathAwareHandlerMapping) {
-						BasePathAwareHandlerMapping beanBasePathAwareHandlerMapping = (BasePathAwareHandlerMapping) handlerMapping;
+					else if (handlerMapping instanceof BasePathAwareHandlerMapping beanBasePathAwareHandlerMapping) {
 						Map<RequestMappingInfo, HandlerMethod> handlerMethodMap = beanBasePathAwareHandlerMapping.getHandlerMethods();
 						Map<RequestMappingInfo, HandlerMethod> handlerMethodMapFiltered = handlerMethodMap.entrySet().stream()
 								.filter(requestMappingInfoHandlerMethodEntry -> REPOSITORY_SCHEMA_CONTROLLER.equals(requestMappingInfoHandlerMethodEntry
@@ -348,8 +346,7 @@ public class SpringRepositoryRestResourceProvider implements RepositoryRestResou
 	private void findSearchResourceMappings(OpenAPI openAPI, List<RouterOperation> routerOperationList, List<HandlerMapping> handlerMappingList,
 			DataRestRepository dataRestRepository, ResourceMetadata resourceMetadata, Locale locale) {
 		for (HandlerMapping handlerMapping : handlerMappingList) {
-			if (handlerMapping instanceof RepositoryRestHandlerMapping) {
-				RepositoryRestHandlerMapping repositoryRestHandlerMapping = (RepositoryRestHandlerMapping) handlerMapping;
+			if (handlerMapping instanceof RepositoryRestHandlerMapping repositoryRestHandlerMapping) {
 				Map<RequestMappingInfo, HandlerMethod> handlerMethodMap = repositoryRestHandlerMapping.getHandlerMethods();
 				Map<RequestMappingInfo, HandlerMethod> handlerMethodMapFiltered = handlerMethodMap.entrySet().stream()
 						.filter(requestMappingInfoHandlerMethodEntry -> REPOSITORY_SERACH_CONTROLLER.equals(requestMappingInfoHandlerMethodEntry

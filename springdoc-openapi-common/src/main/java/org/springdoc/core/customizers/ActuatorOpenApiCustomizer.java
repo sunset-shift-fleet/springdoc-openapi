@@ -48,7 +48,7 @@ public class ActuatorOpenApiCustomizer implements OpenApiCustomiser {
 							Optional<Parameter> existingParam = Optional.empty();
 							if (!CollectionUtils.isEmpty(existingParameters))
 								existingParam = existingParameters.stream().filter(p -> pathParam.equals(p.getName())).findAny();
-							if (!existingParam.isPresent())
+							if (existingParam.isEmpty())
 								operation.addParametersItem(new PathParameter().name(pathParam).schema(new StringSchema()));
 						});
 					}

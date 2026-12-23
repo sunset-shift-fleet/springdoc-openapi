@@ -194,8 +194,8 @@ public class SpringDocAnnotationsUtils extends AnnotationsUtils {
 				// Merge the two schemas for the same mediaType
 				Schema firstSchema = mediaType.getSchema();
 				ComposedSchema schemaObject;
-				if (firstSchema instanceof ComposedSchema) {
-					schemaObject = (ComposedSchema) firstSchema;
+				if (firstSchema instanceof ComposedSchema schema) {
+					schemaObject = schema;
 					List<Schema> listOneOf = schemaObject.getOneOf();
 					if (!CollectionUtils.isEmpty(listOneOf) && !listOneOf.contains(schemaN))
 						schemaObject.addOneOfItem(schemaN);
@@ -241,8 +241,8 @@ public class SpringDocAnnotationsUtils extends AnnotationsUtils {
 	 */
 	public static boolean isAnnotationToIgnore(Type type) {
 		return ANNOTATIONS_TO_IGNORE.stream().anyMatch(
-				annotation -> (type instanceof Class
-						&& AnnotationUtils.findAnnotation((Class<?>) type, annotation) != null));
+				annotation -> (type instanceof Class<?> c
+						&& AnnotationUtils.findAnnotation(c, annotation) != null));
 	}
 
 	/**
