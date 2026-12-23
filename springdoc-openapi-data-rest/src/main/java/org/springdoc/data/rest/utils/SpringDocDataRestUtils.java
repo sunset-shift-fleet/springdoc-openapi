@@ -160,8 +160,8 @@ public class SpringDocDataRestUtils {
 					if (entityInoMap.keySet().contains(key))
 						updateRequestBodySchema(key, schema, openAPI.getComponents());
 				}
-				else if (schema instanceof ComposedSchema) {
-					updateComposedSchema((ComposedSchema) schema, REQUEST_BODY, openAPI.getComponents());
+				else if (schema instanceof ComposedSchema composedSchema) {
+					updateComposedSchema(composedSchema, REQUEST_BODY, openAPI.getComponents());
 				}
 			});
 		}
@@ -191,8 +191,8 @@ public class SpringDocDataRestUtils {
 					referencedSchema.setName(key + REQUEST_BODY);
 					Map properties = referencedSchema.getProperties();
 					updateRequestBodySchemaProperties(key, referencedSchema, properties);
-					if (referencedSchema instanceof ComposedSchema)
-						updateComposedSchema((ComposedSchema) referencedSchema, REQUEST_BODY, components);
+					if (referencedSchema instanceof ComposedSchema composedSchema)
+						updateComposedSchema(composedSchema, REQUEST_BODY, components);
 				});
 			}
 		}
@@ -261,8 +261,8 @@ public class SpringDocDataRestUtils {
 					itemsSchema.set$ref(newKey);
 				}
 			}
-			else if (itemsSchema instanceof ComposedSchema) {
-				updateComposedSchema((ComposedSchema) itemsSchema, RESPONSE, components);
+			else if (itemsSchema instanceof ComposedSchema schema) {
+				updateComposedSchema(schema, RESPONSE, components);
 			}
 		}
 	}
@@ -310,8 +310,8 @@ public class SpringDocDataRestUtils {
 				}
 			}
 		}
-		if (referencedSchema instanceof ComposedSchema) {
-			updateComposedSchema((ComposedSchema) referencedSchema, RESPONSE, null);
+		if (referencedSchema instanceof ComposedSchema schema) {
+			updateComposedSchema(schema, RESPONSE, null);
 		}
 		components.addSchemas(key + RESPONSE, referencedSchema);
 	}

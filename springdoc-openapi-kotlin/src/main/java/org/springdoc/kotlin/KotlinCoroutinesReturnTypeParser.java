@@ -49,10 +49,10 @@ public class KotlinCoroutinesReturnTypeParser implements ReturnTypeParser {
 				.findFirst();
 		if (continuationParameter.isPresent()) {
 			Type continuationType = continuationParameter.get().getParameterizedType();
-			if (continuationType instanceof ParameterizedType) {
-				Type actualTypeArguments = ((ParameterizedType) continuationType).getActualTypeArguments()[0];
-				if (actualTypeArguments instanceof WildcardType)
-					returnType = ((WildcardType) actualTypeArguments).getLowerBounds()[0];
+			if (continuationType instanceof ParameterizedType type1) {
+				Type actualTypeArguments = type1.getActualTypeArguments()[0];
+				if (actualTypeArguments instanceof WildcardType type)
+					returnType = type.getLowerBounds()[0];
 			}
 		}
 		return returnType;

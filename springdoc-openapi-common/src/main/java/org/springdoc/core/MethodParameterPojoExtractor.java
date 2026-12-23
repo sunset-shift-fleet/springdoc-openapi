@@ -150,7 +150,7 @@ class MethodParameterPojoExtractor {
 			String fieldNamePrefix) {
 
 		Type resolvedType = ReturnTypeParser.resolveType(genericType, owningClass);
-		if (resolvedType instanceof Class<?> && isSimpleType((Class<?>) resolvedType)) {
+		if (resolvedType instanceof Class<?> class1 && isSimpleType(class1)) {
 			return fromSimpleClass(owningClass, field, fieldNamePrefix);
 		}
 		return Stream.empty();

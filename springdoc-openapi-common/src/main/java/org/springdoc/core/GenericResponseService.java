@@ -566,8 +566,8 @@ public class GenericResponseService {
 		boolean result = false;
 		if (Void.TYPE.equals(returnType))
 			result = true;
-		else if (returnType instanceof ParameterizedType) {
-			Type[] types = ((ParameterizedType) returnType).getActualTypeArguments();
+		else if (returnType instanceof ParameterizedType type) {
+			Type[] types = type.getActualTypeArguments();
 			if (types != null && isResponseTypeWrapper(ResolvableType.forType(returnType).getRawClass()))
 				return isVoid(types[0]);
 		}

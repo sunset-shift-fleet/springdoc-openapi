@@ -354,7 +354,7 @@ public class GenericParameterService {
 			requestBodyInfo.getMergedSchema().addProperties(paramName, schemaN);
 			schemaN = requestBodyInfo.getMergedSchema();
 		}
-		else if (parameterInfo.isRequestPart() || schemaN instanceof FileSchema || schemaN instanceof ArraySchema && ((ArraySchema) schemaN).getItems() instanceof FileSchema) {
+		else if (parameterInfo.isRequestPart() || schemaN instanceof FileSchema || schemaN instanceof ArraySchema schema && ((ArraySchema) schemaN).getItems() instanceof FileSchema) {
 			schemaN = new ObjectSchema().addProperties(paramName, schemaN);
 			requestBodyInfo.setMergedSchema(schemaN);
 		}
@@ -487,8 +487,7 @@ public class GenericParameterService {
 		Class fileClass = ResolvableType.forType(type).getRawClass();
 		if (fileClass != null && isFile(fileClass))
 			return true;
-		else if (type instanceof WildcardType) {
-			WildcardType wildcardType = (WildcardType) type;
+		else if (type instanceof WildcardType wildcardType) {
 			Type[] upperBounds = wildcardType.getUpperBounds();
 			return MultipartFile.class.getName().equals(upperBounds[0].getTypeName());
 		}

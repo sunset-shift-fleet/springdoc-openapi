@@ -47,9 +47,9 @@ public interface ReturnTypeParser {
 	 */
 	static Type resolveType(Type genericType, @Nullable Class<?> contextClass) {
 		if (contextClass != null) {
-			if (genericType instanceof TypeVariable) {
+			if (genericType instanceof TypeVariable<?> variable) {
 				ResolvableType resolvedTypeVariable = resolveVariable(
-						(TypeVariable<?>) genericType, ResolvableType.forClass(contextClass));
+						variable, ResolvableType.forClass(contextClass));
 				if (resolvedTypeVariable != ResolvableType.NONE) {
 					Class<?> resolved = resolvedTypeVariable.resolve();
 					if (resolved != null) {
@@ -124,9 +124,9 @@ public interface ReturnTypeParser {
 	static void findTypeForGenerics(Class<?>[] generics, Type[] typeArguments, ResolvableType contextType) {
 		for (int i = 0; i < typeArguments.length; i++) {
 			Type typeArgument = typeArguments[i];
-			if (typeArgument instanceof TypeVariable) {
+			if (typeArgument instanceof TypeVariable<?> variable) {
 				ResolvableType resolvedTypeArgument = resolveVariable(
-						(TypeVariable<?>) typeArgument, contextType);
+						variable, contextType);
 				if (resolvedTypeArgument != ResolvableType.NONE) {
 					generics[i] = resolvedTypeArgument.resolve();
 				}
